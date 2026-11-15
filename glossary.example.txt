@@ -1,0 +1,8 @@
+# Names and terms you say often, one per line. The app spells them exactly like this in the English output.
+# install.sh copies this file to glossary.txt; edit glossary.txt (it stays on your Mac).
+Claude
+ChatGPT
+VS Code
+GitHub
+Python
+WhatsApp

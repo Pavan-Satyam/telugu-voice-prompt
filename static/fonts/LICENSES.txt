@@ -1,0 +1,3 @@
+Fonts are free (SIL Open Font License 1.1), from Fontsource via jsdelivr, saved here so the app works offline:
+Spectral (Production Type), IBM Plex Sans (IBM), JetBrains Mono (JetBrains), Noto Sans Telugu + Noto Serif Telugu (Google).
+License text: https://openfontlicense.org

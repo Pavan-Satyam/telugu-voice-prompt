@@ -1,0 +1,15 @@
+# secrets and personal data: never in git
+.env
+history.jsonl
+glossary.txt
+bench/audio/
+logs/
+*.log
+# created by install.sh / build_app.sh
+.venv-engine/
+.venv-llm/
+.venv-menubar/
+models/
+dist/
+__pycache__/
+.DS_Store

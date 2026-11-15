@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telugu Voice Prompt</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2311100e'/%3E%3Crect x='12.5' y='6' width='7' height='13' rx='3.5' fill='%23d9a650'/%3E%3Cpath d='M9 15.5a7 7 0 0 0 14 0M16 23v3.5' stroke='%23d9a650' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="/static/fonts/ibm-plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="12.5" y="5" width="7" height="14" rx="3.5"/><path d="M8.5 15a7.5 7.5 0 0 0 15 0M16 23v4"/></svg>
+    <div>
+      <h1>Telugu Voice Prompt</h1>
+      <p>Speak your language. Get English, or a prompt if you ask.</p>
+    </div>
+  </div>
+  <div class="status" id="status" aria-live="polite"></div>
+</header>
+
+<main class="grid">
+  <section class="speak" aria-labelledby="stateText">
+    <div class="stage">
+      <canvas id="ring" width="560" height="560" aria-hidden="true"></canvas>
+      <button id="mic" type="button" aria-pressed="false" aria-label="Start listening">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+      </button>
+    </div>
+    <p id="stateText" class="state" aria-live="polite">Loading the models…</p>
+    <p class="hint" id="hint">Press <kbd>Space</kbd> to start and stop. Your voice never leaves this Mac.</p>
+
+    <div class="controls">
+      <label>I speak
+        <select id="lang"></select>
+      </label>
+      <label>A phrase ends after
+        <select id="pause">
+          <option value="450">a short pause (0.45 s)</option>
+          <option value="600" selected>a normal pause (0.6 s)</option>
+          <option value="900">a long pause (0.9 s)</option>
+        </select>
+      </label>
+      <label class="check" id="onlineWrap"><input type="checkbox" id="online"> Allow free online models if the local one fails (sends text only)</label>
+    </div>
+
+    <div class="stream-head">
+      <h2>Live</h2>
+      <span class="avg" id="avg"></span>
+      <button type="button" class="ghost" id="copyNative">Copy Telugu</button>
+      <button type="button" class="ghost" id="copyEnglish">Copy English</button>
+      <button type="button" class="ghost" id="clear">Clear</button>
+    </div>
+    <ol id="stream" class="stream" aria-live="polite"></ol>
+    <p class="empty" id="empty">What you say appears here while you speak, with English right under it.</p>
+  </section>
+
+  <section class="prompt" aria-labelledby="promptTitle">
+    <div class="prompt-head">
+      <h2 id="promptTitle">Your prompt</h2>
+      <div class="seg" id="styles" role="group" aria-label="Prompt style"></div>
+    </div>
+    <textarea id="prompt" spellcheck="true" placeholder="Want a prompt instead of a plain translation? Press Write prompt and it appears here. You can edit it."></textarea>
+    <div class="actions">
+      <button type="button" class="primary" id="compose">Write prompt</button>
+      <button type="button" class="secondary" id="copy">Copy</button>
+      <span class="backend" id="backend"></span>
+    </div>
+    <div class="toggles">
+      <label class="check"><input type="checkbox" id="autoCompose"> Also write a prompt when I stop</label>
+      <label class="check"><input type="checkbox" id="autoCopy"> Copy it automatically</label>
+    </div>
+    <details id="historyBox">
+      <summary>Recent prompts</summary>
+      <ul id="history" class="history"></ul>
+    </details>
+  </section>
+</main>
+
+<div id="toast" role="status" hidden></div>
+<script src="/static/app.js" defer></script>
+</body>
+</html>

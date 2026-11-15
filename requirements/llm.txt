@@ -1,0 +1,2 @@
+# The local language model server (Apple MLX), kept apart from the engine's packages
+mlx-lm==0.32.2

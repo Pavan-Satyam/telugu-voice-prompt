@@ -1,0 +1,13 @@
+# The engine: web server, speech detector, Bodhan speech model (versions tested together on macOS, Apple Silicon)
+fastapi==0.162.5
+uvicorn==0.54.0
+websockets==17.4
+numpy==2.5.4
+torch==2.15.0
+torchaudio==2.11.1
+transformers==5.22.2
+tokenizers==0.23.3
+sentencepiece==0.2.3
+safetensors==0.8.0
+soundfile==0.14.0
+huggingface_hub==2.4.0
