@@ -17,7 +17,7 @@ import objc
 from AppKit import (NSApplication, NSApplicationActivationPolicyAccessory, NSColor, NSEvent,
                     NSEventMaskFlagsChanged, NSEventMaskKeyDown, NSEventTypeFlagsChanged, NSImage, NSMenu,
                     NSMenuItem, NSStatusBar, NSVariableStatusItemLength)
-from Foundation import NSObject, NSTimer
+from Foundation import NSDistributedNotificationCenter, NSObject, NSTimer
 from PyObjCTools import AppHelper
 
 from . import settings as settings_store
@@ -35,6 +35,7 @@ LOGIN_AGENT = Path.home() / "Library" / "LaunchAgents" / "local.telugu-voice-pro
 STATUS_EVERY_S = 10.0
 ICONS = {"idle": "mic", "listening": "mic.fill", "finishing": "ellipsis.circle", "offline": "mic.slash"}
 LANG_FALLBACK = [{"code": "te", "name": "Telugu"}]
+SHOW_WINDOW = "local.telugu-voice-prompt.show-window"   # sent by the app wrapper when the app is opened again
 AT_LOGIN = "TVP_AT_LOGIN"            # set by the login item: start quietly, no window
 
 
@@ -76,6 +77,8 @@ class AppDelegate(NSObject):
         NSTimer.scheduledTimerWithTimeInterval_target_selector_userInfo_repeats_(
             STATUS_EVERY_S, self, "pollStatus:", None, True)
         threading.Thread(target=self.bootEngine, daemon=True).start()
+        NSDistributedNotificationCenter.defaultCenter().addObserver_selector_name_object_(
+            self, "showWindowNotification:", SHOW_WINDOW, None)
         if not os.environ.get(AT_LOGIN):
             self.window.show()                    # opened by hand: show the switch; at login stay in the menu bar
 
@@ -248,6 +251,9 @@ class AppDelegate(NSObject):
     @objc.IBAction
     def openWindow_(self, _sender) -> None:
         self.window.show()
+
+    def showWindowNotification_(self, _note) -> None:
+        self.window.show()                        # the app was opened again from Finder, the Dock or Launchpad
 
     def applicationShouldHandleReopen_hasVisibleWindows_(self, _app, _visible) -> bool:
         self.window.show()                        # opening the app again (Finder, Launchpad) shows the window

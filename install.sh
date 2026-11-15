@@ -125,7 +125,8 @@ ok "$LANGUAGE_MODEL"
 
 # ---------- 7. the app ----------
 step "Menu-bar app"
-if [[ -x "$APP/Contents/MacOS/telugu-voice-prompt" && "$REBUILD" == 0 ]]; then
+BIN="$APP/Contents/MacOS/telugu-voice-prompt"
+if [[ -x "$BIN" && "$BIN" -nt menubar/bundle/launcher.m && "$BIN" -nt menubar/bundle/Info.plist && "$REBUILD" == 0 ]]; then
   ok "already built (./install.sh --rebuild-app to rebuild)"
 else
   ./build_app.sh >/dev/null

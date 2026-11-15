@@ -71,8 +71,16 @@ to the Dock. To start it automatically, tick **Start when I log in** in its wind
 
 ## Updating
 
-Get the new version of the folder (`git pull`, or download the ZIP again and replace the files except `.venv-*`,
-`models` and `dist`), then run `./install.sh` again.
+1. Quit the app from its menu (**Quit**).
+2. Get the new version of the folder: `git pull` in Terminal inside the folder, or download the ZIP again and copy
+   its files over the old folder. Keep `.venv-*`, `models` and `dist`; nothing is downloaded twice.
+3. Run `./install.sh` again. Nothing large is downloaded again.
+
+If the installer says **"built: dist/Telugu Voice Prompt.app"**, the app itself was renewed, and macOS treats it as a
+new app and asks for its permissions again:
+- System Settings → Privacy & Security → **Accessibility**: select **Telugu Voice Prompt**, remove it with **–**,
+  then switch it on again when the app asks.
+- **Microphone**: click **Allow** the first time you hold the key.
 
 ## Removing it
 

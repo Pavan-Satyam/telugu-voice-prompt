@@ -8,7 +8,8 @@ APP="$ROOT/dist/Telugu Voice Prompt.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$ROOT/menubar/bundle/Info.plist" "$APP/Contents/"
-clang -O2 -Wall -DTVP_ROOT="\"$ROOT\"" -o "$APP/Contents/MacOS/telugu-voice-prompt" "$ROOT/menubar/bundle/launcher.c"
+clang -O2 -Wall -fobjc-arc -framework Cocoa -DTVP_ROOT="\"$ROOT\"" \
+  -o "$APP/Contents/MacOS/telugu-voice-prompt" "$ROOT/menubar/bundle/launcher.m"
 if [[ -f "$ROOT/menubar/bundle/AppIcon.icns" ]]; then cp "$ROOT/menubar/bundle/AppIcon.icns" "$APP/Contents/Resources/"; fi
 codesign --force --sign - "$APP"
 echo "built: $APP"
