@@ -47,6 +47,8 @@ again). Changes to the Python files in `menubar/` apply on the next app start.
 
 ## How it works
 
+The full design (processes, queues, WebSocket protocol, memory, security) is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
 ```
 microphone (browser)  → 16 kHz frames (32 ms each) over a WebSocket
   → speech detector (Silero VAD) finds where each phrase starts and ends
@@ -74,7 +76,7 @@ paused). The first version took about 6.6 s.
 - `bench/menubar_e2e.py`: the menu-bar app's real controller and engine connection, with recorded clips instead of
   the microphone and simulated key presses. Hold → typed 0.6–1.3 s after release (also from sleeping models);
   double-tap prompt with two requests → typed 2.8 s after the last tap, both requests kept.
-- `python -m unittest discover tests`: 35 tests (phrase detection, prompts, model failures and sleep/wake,
+- `python -m unittest discover tests`: 39 tests (phrase detection, prompts, model failures and sleep/wake,
   shortcut-key logic, audio framing, settings, the menu-bar controller).
 - **Not tested: a real human voice through a real microphone.** The clips are the Mac's built-in Telugu voice, which is
   cleaner than real speech, so expect more recognition mistakes when you talk. Only Telugu was tried; the other
