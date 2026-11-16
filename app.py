@@ -34,13 +34,13 @@ llm = LLM()
 
 
 IDLE_CHECK_S = 15
-_last_activity = time.monotonic()
+_last_activity = time.time()          # wall clock: monotonic time stops while the Mac sleeps (lid closed)
 
 
 def touch() -> None:
     """Someone is dictating (or about to): note the time and wake any model that is asleep."""
     global _last_activity
-    _last_activity = time.monotonic()
+    _last_activity = time.time()
     if speech.state == "asleep":
         speech.wake()
     if llm.local.state == "asleep":
@@ -51,7 +51,7 @@ async def _sleep_when_idle() -> None:
     """Free memory when nobody has dictated for a while; the next sound loads the models again."""
     while True:
         await asyncio.sleep(IDLE_CHECK_S)
-        idle = time.monotonic() - _last_activity
+        idle = time.time() - _last_activity
         if config.LLM_IDLE_S and idle > config.LLM_IDLE_S and llm.local.state == "ready":
             llm.sleep()
         if config.ASR_IDLE_S and idle > config.ASR_IDLE_S and speech.state == "ready":
