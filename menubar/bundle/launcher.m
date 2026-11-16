@@ -38,11 +38,16 @@ static pid_t child = 0;
 }
 @end
 
+/* Under ARC a dispatch source is released (and stops firing) when nothing holds it: keep them here. */
+static dispatch_source_t signal_sources[3];
+static int signal_count = 0;
+
 static void watch_signal(int sig) {
     signal(sig, SIG_IGN);
     dispatch_source_t source = dispatch_source_create(DISPATCH_SOURCE_TYPE_SIGNAL, sig, 0, dispatch_get_main_queue());
     dispatch_source_set_event_handler(source, ^{ if (child > 0) kill(child, sig); });
     dispatch_resume(source);
+    signal_sources[signal_count++] = source;
 }
 
 int main(void) {
